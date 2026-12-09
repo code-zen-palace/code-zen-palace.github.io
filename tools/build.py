@@ -144,11 +144,24 @@ def local_file(url, where):
 # ---------------------------------------------------------------- products
 
 
+def is_listed(p):
+    """False for a product not announced yet ("listed": false): only its
+    legal pages are built, with no page of its own, and it is left out of
+    the home page, /games/, /legal/, /contact/ and sitemap.xml."""
+    return p.get("listed", True)
+
+
 def check_products(products):
     seen = set()
     for p in products:
         where = f"products.json {p.get('id', '?')}"
-        for key in ("id", "name", "kind", "page", "pitch", "description", "icon", "channels"):
+        if p.get("listed", True) not in (True, False):
+            raise BuildError(f"{where}: listed must be true or false")
+        if is_listed(p):
+            needs = ("id", "name", "kind", "page", "pitch", "description", "icon", "channels")
+        else:
+            needs = ("id", "name", "kind", "legal")
+        for key in needs:
             if not p.get(key):
                 raise BuildError(f"{where}: needs {key}")
         if p["id"] in seen:
@@ -156,9 +169,10 @@ def check_products(products):
         seen.add(p["id"])
         if p["kind"] not in KINDS:
             raise BuildError(f"{where}: kind must be one of {sorted(KINDS)}")
-        if not (p["page"].startswith("/") and p["page"].endswith("/")):
+        if is_listed(p) and not (p["page"].startswith("/") and p["page"].endswith("/")):
             raise BuildError(f"{where}: page must look like /name/")
-        local_file(p["icon"], where)
+        if "icon" in p:
+            local_file(p["icon"], where)
         if "share_image" in p:
             local_file(p["share_image"].get("src", ""), where)
             if not p["share_image"].get("alt"):
@@ -180,7 +194,7 @@ def check_products(products):
             for key in ("name", "summary", "text"):
                 if not u.get(key):
                     raise BuildError(f"{where}: update needs {key}")
-        for c in p["channels"]:
+        for c in p.get("channels", []):
             if c.get("status") not in STATUSES:
                 raise BuildError(f"{where}: channel status must be one of {sorted(STATUSES)}")
             for key in ("store", "platform"):
@@ -569,26 +583,27 @@ def build():
     css = (ROOT / "assets" / "site.css").read_bytes()
     css_version = hashlib.sha1(css).hexdigest()[:10]
     more = data.get("more_card")
-    games = [p for p in products if p["kind"] == "game"]
+    listed = [p for p in products if is_listed(p)]
+    games = [p for p in listed if p["kind"] == "game"]
 
     shared = {
-        "product_cards": "\n".join(product_card(p) for p in products) + more_card(more),
+        "product_cards": "\n".join(product_card(p) for p in listed) + more_card(more),
         "game_rows": "\n".join(game_row(p) for p in games) + more_row(more),
-        "legal_list": "\n".join(legal_item(p) for p in products if p.get("legal")),
+        "legal_list": "\n".join(legal_item(p) for p in listed if p.get("legal")),
         "company_address": company_address(site),
-        "support_list": support_list(products),
+        "support_list": support_list(listed),
         "email": esc(site["email"]),
     }
 
     pages = {}
     sitemap = []
 
-    def add(meta, body, extra_head=""):
+    def add(meta, body, extra_head="", in_sitemap=True):
         target = out_file(meta["path"])
         if target in pages:
             raise BuildError(f"two pages write {meta['path']}")
         pages[target] = render(base, site, meta, body, css_version, extra_head)
-        if meta["path"] != "/404.html":
+        if in_sitemap and meta["path"] != "/404.html":
             sitemap.append(site["base_url"] + meta["path"])
 
     for src in sorted((SRC / "pages").glob("*.html")):
@@ -597,7 +612,7 @@ def build():
         extra = organization_json(site) if meta["path"] == "/" else ""
         add(meta, body, extra)
 
-    for p in products:
+    for p in listed:
         meta, body = product_page(p, site)
         add(meta, body)
 
@@ -609,9 +624,15 @@ def build():
             raise BuildError(f"{src.relative_to(ROOT)}: unknown product {meta.get('product')!r}")
         if p.get("legal", {}).get(meta.get("doc")) != meta["path"]:
             raise BuildError(f"{src.relative_to(ROOT)}: products.json does not link {meta['path']}")
+        if is_listed(p):
+            product = (f'<a class="doc-nav__product" href="{esc(p["page"])}"><img src="{esc(p["icon"])}" '
+                       f'alt="" width="32" height="32">{esc(p["name"])}</a>')
+        else:
+            # No page of its own to link to yet: just its name.
+            product = f"<strong>{esc(p['name'])}</strong>"
         body = f"""<div class="wrap doc-page">
   <nav class="doc-nav" aria-label="{esc(p['name'])} legal pages">
-    <a class="doc-nav__product" href="{esc(p['page'])}"><img src="{esc(p['icon'])}" alt="" width="32" height="32">{esc(p['name'])}</a>
+    {product}
     <ul>
 {legal_links(p, meta['path'], "      ")}
     </ul>
@@ -631,7 +652,7 @@ def build():
             "nav": "/legal/",
             "theme": "light",
         }
-        add(meta, body)
+        add(meta, body, in_sitemap=is_listed(p))
 
     urls = "\n".join(f"  <url><loc>{esc(u)}</loc></url>" for u in sorted(sitemap))
     pages[ROOT / "sitemap.xml"] = (

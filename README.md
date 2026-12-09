@@ -89,6 +89,16 @@ through the server, not by opening files.
 The home page shows every product in the order of products.json, followed by
 the `more_card` (delete that key to hide the "More to come" card).
 
+## A product not announced yet
+
+A store needs a privacy policy URL before a game is announced. Give such a
+product `"listed": false` and only `id`, `name`, `kind` and `legal`: the build
+renders its legal pages (at the `legal` URLs, with its name, unlinked, above
+them) and nothing else. It has no page of its own and is left out of the home
+page, `/games/`, `/legal/`, `/contact/` and `sitemap.xml`. Ferrywick is like
+this. **To announce it**, delete `"listed": false`, add the other fields from
+the table above and its icon, and rebuild.
+
 ## URLs that must keep working
 
 The apps and store listings link to these; keep the paths and the legal text:
