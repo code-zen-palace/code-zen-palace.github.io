@@ -158,6 +158,16 @@
         "privacy": "https://travelcharika.com/privacy/",
         "terms": "https://travelcharika.com/terms/"
       }
+    },
+    {
+      "id": "ferrywick",
+      "name": "Ferrywick",
+      "kind": "game",
+      "listed": false,
+      "legal": {
+        "privacy": "/ferrywick/privacy.html",
+        "terms": "/ferrywick/terms.html"
+      }
     }
   ],
   "more_card": {
