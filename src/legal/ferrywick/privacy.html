@@ -5,32 +5,76 @@ product: ferrywick
 doc: privacy
 ---
 <h1>Ferrywick Privacy Policy</h1>
-<p class="meta">Effective date: December 9, 2026. Applies to Ferrywick for Android (package app.ferrywick.farm) and for iPhone and iPad (app.ferrywick.game). Operator: PrimeKamp LLC, 1209 Mountain Road Pl NE, Ste N, Albuquerque, NM 87110, USA, hello@primekampllc.com ("we").</p>
+<p class="meta">Effective date: December 10, 2026. Applies to Ferrywick for Android (package app.ferrywick.farm) and for iPhone and iPad (app.ferrywick.game), version 0.1.3 and later. Operator: PrimeKamp LLC, 1209 Mountain Road Pl NE, Ste N, Albuquerque, NM 87110, USA, hello@primekampllc.com ("we").</p>
 
-<p>Ferrywick is a cozy island-farm game for Android, iPhone and iPad. It is free, and it has no ads, no in-app purchases, no account or sign-in, no chat and no social features. This policy explains what information the game handles. In short: Ferrywick collects no personal information and sends nothing over the internet. Your farm stays on your device.</p>
+<p>Ferrywick is a free island-farm game for Android, iPhone and iPad. It has optional one-time purchases and, for players aged 13 or over, optional video ads that a player chooses to watch for a reward. It has no account or sign-in, no chat and no social features, and it never asks for your location. This policy explains what information the game handles, why, and your choices.</p>
+<p>In short: your farm stays on your device. To show ads (13 or over only), to count how the game is played and to fix crashes, the game uses Google services, described below. Apart from crash reports, nothing is sent before the game's one-time age question is answered. We do not sell personal information for money.</p>
 
 <h2>1. What stays on your device</h2>
-<p>Your farm's progress is saved in a file in the game's own storage on your phone or tablet, together with your settings, such as sound and screen orientation. We never receive this data and cannot see it. Uninstalling the game deletes it from your device.</p>
+<p>Your farm's progress, your settings (such as sound and screen orientation), the things you own in the game and your answer to the age question (section 2) are saved in the game's own storage on your phone or tablet. We never receive this data and cannot see it. Uninstalling the game deletes it from your device.</p>
 <p><strong>Device backups.</strong> If your device's own backup is switched on (Google's Android backup, or Apple's iCloud backup), it may copy the game's data as part of your device backup. That backup is kept by Google or Apple under your account, and we have no access to it. You can turn backup off, or delete backups, in your device's or account's backup settings.</p>
 
-<h2>2. Nothing is sent over the internet</h2>
-<p>Ferrywick plays fully offline and sends nothing over the internet. The Android version does not even request permission to use the internet. The game contains no advertising, analytics or crash-reporting software. It is made with the Unity game engine; Unity's own analytics, diagnostics and crash reporting are switched off, and the game is not linked to Unity's cloud services.</p>
-<p>So we do not collect, store, share or sell any personal information from Ferrywick, and the game passes none to anyone else.</p>
+<h2 id="age">2. The age question</h2>
+<p>After the first minute of play, the game asks your age once. It keeps only whether you are under 13 or 13 or over, never the age itself, and it keeps this on your device. It uses the answer to decide whether ads and purchase offers appear and how analytics is set up (sections 3, 5 and 7). Until the question is answered, no ad loads and no analytics event is sent: the game holds the first minute's events on the device and sends them only after the answer, under the settings that the answer chooses. Crash reports (section 6) say whether the question has been answered and with which group, so we can tell whether a problem affects one group only.</p>
 
-<h2>3. Reminders</h2>
+<h2 id="ads">3. Advertising (players aged 13 or over)</h2>
+<p>From a certain level, the game may offer a short video ad for a reward, such as ringing the ferry's bell early or doubling a ferry's coins. Watching is always your choice. Ads are provided by Google AdMob (Google LLC). To show and measure ads and to prevent fraud, the Google Mobile Ads SDK collects your IP address (which may be used to estimate your general location), on Android your device's advertising identifier and app set ID, your interactions with ads (such as views and taps), and diagnostic information such as crash logs, app launch time and performance. Google uses this data for advertising, analytics and fraud prevention, and it is encrypted in transit. See <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use our services</a>. We limit ad content to Google's lowest maturity rating ("G").</p>
+<p><strong>On iPhone and iPad</strong> the game does not track you. It never shows Apple's App Tracking Transparency prompt, so it has no access to your device's advertising identifier (IDFA). The ads SDK still collects the other data described above.</p>
+<p id="choices"><strong>Your choices.</strong> In the European Economic Area, the United Kingdom and Switzerland, Google's consent message asks for your choices before any ad is loaded. In US states with privacy laws, Google's message may offer you the choice to opt out of the sale or sharing of your personal information for targeted advertising. Where such a message applies, you can see or change your choices at any time in the game: Settings → Privacy → Privacy choices. On Android you can also delete or reset your advertising ID in your device's settings.</p>
+<p><strong>Under 13, and before the age question.</strong> The ads SDK is never started for a player who answers under 13, and for nobody before the question is answered: no ad is requested and no ad data is collected.</p>
+
+<h2 id="purchases">4. Purchases</h2>
+<p>The game offers optional one-time purchases, such as new looks for your ferry and farm, a second pet and a supporter pack. They are processed by Google Play or Apple's App Store under their own terms and privacy policies. We never receive your payment details. The store tells the game which products your store account owns, so the game can unlock them and restore them on a new device ("Restore purchases"); the game keeps the list of what you own on your device. When you make a purchase, the game records in its analytics (section 5) which product it was, its price as shown by the store, and how many days and sessions it was since you installed the game.</p>
+<p>For a player who answers under 13, the shop opens only after a grown-ups check, and no purchase offer is shown elsewhere in the game. Purchases can be switched off for everyone on the device in Settings → Purchases ("Allow purchases"), which is behind the same check.</p>
+
+<h2 id="analytics">5. Analytics</h2>
+<p>After the age question is answered, the game uses Google Analytics for Firebase (Google LLC) to count how the game is played, so we can see what players enjoy and where they get stuck. It records events such as the steps of the first minute's guide, reaching a new level, loading a ferry (its orders and coins), opening the shop, trying or choosing a look, starting and completing a purchase, and being offered, starting and finishing a video ad. With these, Firebase records when the game was first opened, how long each session lasts, a random app-instance ID that Firebase creates on your device, your device model, operating system version, language and the game's version, and your general location (country and region), which Google estimates from your IP address. It does not collect your name, email, contacts or precise location.</p>
+<p><strong>13 or over.</strong> Where Google's consent message applies (section 3), analytics waits for your answer there and follows your choices. Elsewhere it starts after the age question. On Android, Analytics may also record your device's advertising ID for players aged 13 or over, unless your choices exclude it; on iPhone and iPad it never uses the IDFA.</p>
+<p><strong>Under 13.</strong> Analytics runs with every advertising feature switched off (section 7).</p>
+<p>Firebase is not linked to Google's advertising products, and Google's optional data sharing for Analytics is switched off, so Google processes this data on our behalf. See <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>.</p>
+
+<h2 id="crashes">6. Crash reports</h2>
+<p>When the game crashes or hits a serious error, it sends a crash report to Firebase Crashlytics (Google LLC) so we can find and fix the problem. This works from the first launch and for every player, because it only serves to keep the game working. A report contains the technical details of the error (where in the code it happened and the error message), the game's version, your device's model, chip, graphics processor and memory, the operating system version, the time, whether the age question has been answered and with which group (never the age), and a random Crashlytics installation ID that is not linked to you and changes if you reinstall the game. It contains no name, no email, no advertising identifier and no game progress. We use these reports only to keep the game stable; Crashlytics deletes them after 90 days.</p>
+
+<h2 id="children">7. Children</h2>
+<p>Ferrywick is made for a general audience. It is not directed to children under 13, and we do not knowingly collect personal information from them for any purpose other than running the game. A player who answers the age question as under 13 gets the same game, with these differences:</p>
+<ul>
+<li>No ads: the ads SDK is never started, so no ad is requested and Google AdMob receives nothing.</li>
+<li>No purchase offers outside the shop, and the shop opens only after a grown-ups check.</li>
+<li>Analytics runs with all advertising features off: no advertising identifier is collected and no data is used for advertising or ad personalisation.</li>
+</ul>
+<p>For these players, the game collects two persistent identifiers, the Firebase app-instance ID (section 5) and the Crashlytics installation ID (section 6), only to support the internal operations of the game: to understand how the game is used so we can maintain and improve it, and to find and fix crashes. We do not use or disclose these identifiers, or the data sent with them, to contact anyone, to build a profile of anyone or for behavioural advertising, and they carry no name or contact details. A parent or guardian can remove this data from the device, and reset both identifiers, by uninstalling the game, and can contact us at hello@primekampllc.com with any question.</p>
+
+<h2>8. Reminders</h2>
 <p>Ferrywick may show reminders that your device itself schedules. No server sends them, and nothing about them is sent to us or anyone else. On Android, the game uses two permissions for this: one to show notifications, and one to run at startup, so that a reminder still arrives after your phone restarts. On iPhone and iPad, reminders appear only if you allow notifications. You can turn reminders off at any time in the game's settings or in your device's notification settings.</p>
 
-<h2>4. Google Play and the App Store</h2>
-<p>Google Play and Apple's App Store handle your store account and your download under their own privacy policies. Google Play may also collect anonymised crash and performance statistics (Android vitals) from devices whose owners have opted into usage and diagnostics sharing, and shares only aggregate reports with us. On iPhone and iPad, if you have chosen to share analytics with app developers in the Settings app, Apple may give us aggregated crash and usage statistics. Google and Apple collect these themselves; the game sends them nothing.</p>
+<h2>9. Google Play and the App Store</h2>
+<p>Google Play and Apple's App Store handle your store account, your download and your purchases under their own privacy policies. Google Play may also collect anonymised crash and performance statistics (Android vitals) from devices whose owners have opted into usage and diagnostics sharing, and shares only aggregate reports with us. On iPhone and iPad, if you have chosen to share analytics with app developers in the Settings app, Apple may give us aggregated crash and usage statistics.</p>
 
-<h2>5. Children</h2>
-<p>Ferrywick is made for a general audience. It is not directed to children under 13 (or the age of digital consent where you live), and it collects no personal information from anyone, of any age.</p>
+<h2>10. Sharing and sale</h2>
+<p>We do not sell personal information for money, and we do not share data with data brokers. The only third party that receives data from the game is Google: as an advertising network for players aged 13 or over (section 3), and as our service provider for analytics and crash reports (sections 5 and 6). Under some US state laws, letting an advertising network such as Google collect data for targeted advertising can count as "selling" or "sharing" personal information; you can opt out as described in section 3. Purchases are handled by Google Play or Apple (section 4).</p>
 
-<h2>6. Your rights</h2>
-<p>Depending on where you live (for example under the EU/UK GDPR, California CCPA/CPRA, Brazil LGPD or India DPDP), you may have rights to access, correct or delete personal information. Ferrywick collects none, so we hold no personal information about you from the game: your game data is on your device, and uninstalling the game deletes it. For any question about your privacy, email hello@primekampllc.com and we will respond within 30 days.</p>
+<h2>11. Retention</h2>
+<table>
+<tr><th>Data</th><th>Where</th><th>Kept</th></tr>
+<tr><td>Farm progress, settings, owned items, the age group</td><td>Your device; your own device backup if it is on</td><td>Until you uninstall the game; backups as set in your Google or Apple account</td></tr>
+<tr><td>Crash reports</td><td>Firebase Crashlytics (Google)</td><td>90 days</td></tr>
+<tr><td>Analytics events</td><td>Google Analytics for Firebase</td><td>Up to 14 months; after that, only totals that cannot be traced to a device</td></tr>
+<tr><td>Advertising data (13 or over)</td><td>Google AdMob</td><td>Under Google's retention policies</td></tr>
+<tr><td>Purchase records</td><td>Google Play or Apple</td><td>Under the store's policies; needed to restore your purchases</td></tr>
+</table>
 
-<h2>7. Changes</h2>
-<p>If we ever add ads, purchases or anything else that collects data, we will update this policy before that version is released, and update the privacy details on Google Play and the App Store too. We will post any change here with a new effective date.</p>
+<h2>12. Your rights</h2>
+<p>Depending on where you live (for example under the EU/UK GDPR, California CCPA/CPRA, Brazil LGPD or India DPDP), you may have rights to access, correct, delete or port personal information, to object to or restrict its use, to withdraw consent, to opt out of the sale or sharing of personal information or of targeted advertising, and to complain to a data protection authority. You can change your ad choices in the game (section 3), and uninstalling the game deletes everything on your device and resets the game's analytics and crash-report identifiers. We hold no name, email or account for any player, so we cannot look up one player's analytics or crash data from a request, but we will help with any question: email hello@primekampllc.com and we will respond within 30 days. We will not treat you differently for exercising your rights.</p>
 
-<h2>8. Contact</h2>
+<h2>13. International transfers</h2>
+<p>Google processes data in the United States and other countries under its own safeguards, including the EU–US Data Privacy Framework and standard contractual clauses.</p>
+
+<h2>14. Security</h2>
+<p>All network traffic from the game uses encrypted connections (HTTPS/TLS). The save file lives in the game's private storage on your device.</p>
+
+<h2>15. Changes</h2>
+<p>If we change what the game collects, we will update this policy before that version is released, together with the privacy details on Google Play and the App Store, and post it here with a new effective date. Version 0.1.2 and earlier collected nothing and sent nothing over the internet.</p>
+
+<h2>16. Contact</h2>
 <p>PrimeKamp LLC, 1209 Mountain Road Pl NE, Ste N, Albuquerque, NM 87110, USA · hello@primekampllc.com</p>
