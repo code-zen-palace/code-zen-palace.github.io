@@ -187,6 +187,9 @@ def check_products(products):
                 raise BuildError(f"{where}: screenshot {shot['src']} needs alt text")
             if shot.get("update") and "update" not in p:
                 raise BuildError(f"{where}: screenshot {shot['src']} is marked update, but there is no update")
+        for item in p.get("help", []):
+            if not item.get("q") or not item.get("a"):
+                raise BuildError(f"{where}: each help item needs q and a")
         if "update" in p:
             u = p["update"]
             if u.get("status") not in UPDATE_WORDS:
@@ -357,8 +360,10 @@ def product_page(p, site):
     shots = ""
     if p.get("screenshots"):
         items = []
+        wide = False  # a game played sideways: fewer pictures on a row
         for shot in p["screenshots"]:
             w, h = image_size(local_file(shot["src"], p["id"]))
+            wide = wide or w > h
             alt, note = shot["alt"], ""
             # A picture of the update says so: in its alt text, and in a
             # line under it that screen readers skip (the alt has it).
@@ -372,7 +377,7 @@ def product_page(p, site):
         shots = f"""
 <section class="section section--tight" aria-label="Screenshots">
   <div class="wrap">
-    <ul class="shots">
+    <ul class="shots{' shots--wide' if wide else ''}">
 {chr(10).join(items)}
     </ul>
   </div>
@@ -411,6 +416,29 @@ def product_page(p, site):
       <p>{esc(money['text'])}</p>
     </div>"""
 
+    questions = ""
+    if p.get("help"):
+        rows = "\n".join(
+            f"        <dt>{esc(item['q'])}</dt>\n        <dd>{esc(item['a'])}</dd>" for item in p["help"]
+        )
+        write = ""
+        if p.get("support_email"):
+            mail = esc(p["support_email"])
+            write = (f'\n      <p>Something else, or something not working? Write to <a href="mailto:{mail}">{mail}</a>. '
+                     "It helps to say which phone or tablet you have and which version the game's Settings show.</p>")
+        questions = f"""
+<section class="section section--tight" aria-labelledby="help">
+  <div class="wrap">
+    <div class="pk-card panel">
+      <h2 id="help">Help with {esc(p['name'])}</h2>
+      <dl class="questions">
+{rows}
+      </dl>{write}
+    </div>
+  </div>
+</section>
+"""
+
     help_items = legal_links(p)
     if p.get("support_email"):
         mail = esc(p["support_email"])
@@ -443,11 +471,11 @@ def product_page(p, site):
     </div>{money_html}
   </div>
 </section>
-
+{questions}
 <section class="section section--tight">
   <div class="wrap">
     <div class="pk-card panel">
-      <h2>Help and legal</h2>
+      <h2>{'Privacy, terms and contact' if questions else 'Help and legal'}</h2>
       <ul class="legal-links">
 {help_items}
       </ul>
@@ -500,6 +528,12 @@ def support_list(products):
             f"      <p>For help with {esc(names_text)}, or a question about your data in them, "
             f'write to <a href="mailto:{m}">{m}</a>.</p>'
         )
+    for p in products:
+        if p.get("help"):
+            lines.append(
+                f'      <p>Common questions about {esc(p["name"])} are answered on '
+                f'<a href="{esc(p["page"])}#help">its page</a>.</p>'
+            )
     lines.append('      <p>Each game\'s privacy policy says what it collects: see <a href="/legal/">Privacy and terms</a>.</p>')
     return "\n".join(lines)
 

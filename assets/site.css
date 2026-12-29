@@ -554,11 +554,20 @@ a:hover { text-decoration-thickness: 2px; }
 @media (min-width: 640px) { .shots { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
 /* Wide screens: every picture on one row (five or six). */
 @media (min-width: 1000px) { .shots { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); } }
+/* A game played sideways: one picture on a row on a phone, then two, then four. */
+.shots--wide { grid-template-columns: 1fr; }
+@media (min-width: 640px) { .shots--wide { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .shots--wide { grid-template-columns: repeat(4, 1fr); } }
 /* Under a picture of an update: what the alt text says, for sighted visitors. */
 .shot-note { margin: 8px 0 0; font-size: 0.8125rem; line-height: 1.4; font-weight: 600; color: var(--pk-text-muted); }
 
 .update .card__meta { margin-bottom: 8px; }
 .update p:last-child { margin-bottom: 0; color: var(--pk-text-secondary); max-width: 44rem; }
+
+.questions { margin: 0 0 20px; max-width: 44rem; }
+.questions dt { font-weight: 600; margin-top: 20px; }
+.questions dt:first-child { margin-top: 0; }
+.questions dd { margin: 4px 0 0; color: var(--pk-text-secondary); }
 
 .pixel-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .pixel-list li { position: relative; padding-left: 24px; color: var(--pk-text-secondary); }

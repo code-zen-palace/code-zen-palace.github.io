@@ -61,6 +61,7 @@ through the server, not by opening files.
    | `update` | Optional: something in the next update or just out: `status` (`next` or `new`), `name`, `summary` (a short clause), `text` |
    | `channels` | Where to get it: `store`, `platform`, `status`, `url` (and optional `label`, `cta`) |
    | `features`, `money` | The "What it's like" list and the "Fair and simple" note |
+   | `help` | Optional: common questions, each with `q` and `a`: the page's own Help part (`/name/#help`), linked from the Contact page |
    | `legal` | `privacy`, `terms`, `delete_data` URLs (on this site or elsewhere) |
    | `support_email` | Shown on its page, the Contact page and the Legal page |
 
@@ -95,8 +96,8 @@ A store needs a privacy policy URL before a game is announced. Give such a
 product `"listed": false` and only `id`, `name`, `kind` and `legal`: the build
 renders its legal pages (at the `legal` URLs, with its name, unlinked, above
 them) and nothing else. It has no page of its own and is left out of the home
-page, `/games/`, `/legal/`, `/contact/` and `sitemap.xml`. Ferrywick is like
-this. **To announce it**, delete `"listed": false`, add the other fields from
+page, `/games/`, `/legal/`, `/contact/` and `sitemap.xml`. Ferrywick was like
+this until its own page. **To announce such a product**, delete `"listed": false`, add the other fields from
 the table above and its icon, and rebuild.
 
 ## URLs that must keep working

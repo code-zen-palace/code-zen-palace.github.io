@@ -67,6 +67,71 @@
       "support_email": "hello@primekampllc.com"
     },
     {
+      "id": "ferrywick",
+      "name": "Ferrywick",
+      "store_title": "Ferrywick: Cozy Island Farm",
+      "kind": "game",
+      "page": "/ferrywick/",
+      "pitch": "A cozy island farm, worked by hand.",
+      "description": "Plant crops, cut them with a sweep of the sickle, feed your hens and load the little red ferry that ties up at your jetty. Every job on the farm is done by hand, at your own pace, and it plays offline.",
+      "icon": "/ferrywick/icon.png",
+      "share_image": { "src": "/ferrywick/share.jpg", "alt": "Ferrywick: a small island farm with a red barn, a windmill, rows of ripe corn and a red ferry at the jetty." },
+      "channels": [
+        {
+          "store": "Google Play",
+          "platform": "Android",
+          "status": "live",
+          "url": "https://play.google.com/store/apps/details?id=app.ferrywick.farm",
+          "label": "Early access on Google Play",
+          "cta": "Get it on Google Play"
+        },
+        {
+          "store": "App Store",
+          "platform": "iPhone and iPad",
+          "status": "coming"
+        }
+      ],
+      "screenshots": [
+        { "src": "/ferrywick/shots/01.jpg", "alt": "Your cozy island farm: a red barn, a blue-roofed farmhouse, a windmill and a field of corn and carrots, with the red ferry at the jetty." },
+        { "src": "/ferrywick/shots/02.jpg", "alt": "Harvest with one swipe: the sickle sweeps across ripe wheat and the bundles fly up." },
+        { "src": "/ferrywick/shots/03.jpg", "alt": "Sail between islands: the ferry crosses blue water with dolphins beside it and a palm island ahead." },
+        { "src": "/ferrywick/shots/04.jpg", "alt": "Sell to friendly visitors: the knitter and the baker at the farm stand, each asking for something in a speech bubble." },
+        { "src": "/ferrywick/shots/05.jpg", "alt": "Every island looks different: Orchard Isle in autumn colours, with apple trees, beehives and a strawberry field." },
+        { "src": "/ferrywick/shots/06.jpg", "alt": "Fly a kite all day: the farmer flies a kite on the white sand of Palm Cove beside rows of watermelons." },
+        { "src": "/ferrywick/shots/07.jpg", "alt": "Catch fish, let them go: a snapper at the end of the pier, about to swim back into the sea." },
+        { "src": "/ferrywick/shots/08.jpg", "alt": "Pick jobs for the fair: cards for washing a cow, baking an apple pie and flying the kite." }
+      ],
+      "features": [
+        "Drag the seed bag and the seeds fall plot by plot; sweep the sickle and the wheat flies into the barn.",
+        "Hens with names, cows to milk, sheep to shear and a pig with a nose for truffles. No animal is ever harmed, and every fish swims back into the sea.",
+        "Fill the ferry's orders, load the goods train and serve visitors at the farm stand.",
+        "Sail to Orchard Isle in autumn gold and to the white sand of Palm Cove.",
+        "Build the windmill, the kitchen, the potter's wheel and more yourself, piece by piece.",
+        "Nothing withers while you are away. No account, and it plays offline."
+      ],
+      "money": {
+        "title": "What it costs",
+        "text": "Free to play. The shop has optional purchases: looks for your ferry, farmyard and animals, a second pet, a supporter pack, a few offers and ferry tokens, which make a long wait ready now and are also earned by playing. The farm never needs them. A short video ad plays only when you choose to watch one, and after any purchase you get the same rewards without it. No subscription, no loot boxes."
+      },
+      "help": [
+        { "q": "Where can I get Ferrywick?", "a": "On Google Play in the United States, Canada and Australia, in early access. A version for iPhone and iPad is being made." },
+        { "q": "How do I get my purchases back on a new phone or after reinstalling?", "a": "In the game open Settings, then Purchases, and tap Restore purchases while you are signed in with the store account you bought with. Looks, the second pet and the packs you own come back. Ferry tokens and speedy seeds are kept with the farm on your device, so they do not." },
+        { "q": "I bought something and it has not arrived.", "a": "Close the game, check that you are online and open it again: a purchase the store has finished is then given to your farm. If it is still missing, write to us with the date and the store's order number. Never send card details." },
+        { "q": "Can I get my money back?", "a": "The store you got the game from makes and refunds all payments, so please ask there: Google Play, or Apple on an iPhone or iPad." },
+        { "q": "How do I switch purchases off?", "a": "Settings, then Purchases, then Allow purchases. The shop is hidden while they are off. Ferry tokens you already have can still be used." },
+        { "q": "How do I report an ad?", "a": "Tap the small information mark in the corner of the ad. You can also write to us with the date and what the ad showed, so that we can block it." },
+        { "q": "Where is my farm saved, and can I move it?", "a": "On your own device only; we have no copy. If your device's own backup is switched on, it may bring the farm along when you set up a new device with the same account. We cannot move a farm for you, and removing the game removes the farm." },
+        { "q": "The barn is full. What now?", "a": "Load the ferry or the goods train, or sell at the farm stand, and there is room again. With coins and wood from the trees you can also build a bigger barn: tap the barn." },
+        { "q": "How do I stop the reminders?", "a": "Settings, then Reminder, then Stop reminders." },
+        { "q": "How do I delete my data?", "a": "Removing the game deletes your farm and settings from the device and resets the game's analytics and crash report numbers. We hold no name, email or account for any player. The privacy policy has the details." }
+      ],
+      "legal": {
+        "privacy": "/ferrywick/privacy.html",
+        "terms": "/ferrywick/terms.html"
+      },
+      "support_email": "hello@primekampllc.com"
+    },
+    {
       "id": "big-deal",
       "name": "Big Deal",
       "store_title": "Solitaire Daily: Big Deal",
@@ -157,16 +222,6 @@
       "legal": {
         "privacy": "https://travelcharika.com/privacy/",
         "terms": "https://travelcharika.com/terms/"
-      }
-    },
-    {
-      "id": "ferrywick",
-      "name": "Ferrywick",
-      "kind": "game",
-      "listed": false,
-      "legal": {
-        "privacy": "/ferrywick/privacy.html",
-        "terms": "/ferrywick/terms.html"
       }
     }
   ],
